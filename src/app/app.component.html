@@ -1,0 +1,204 @@
+<div class="dashboard">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">📱</div>
+    </div>
+    <nav class="nav-icons">
+      <button class="nav-btn active"><span>🏠</span></button>
+      <button class="nav-btn"><span>🔍</span></button>
+      <button class="nav-btn"><span>🕒</span></button>
+      <button class="nav-btn"><span>🎥</span></button>
+    </nav>
+    <div class="user-avatars">
+      <img src="https://i.pravatar.cc/150?img=1" alt="User 1">
+      <img src="https://i.pravatar.cc/150?img=2" alt="User 2">
+      <img src="https://i.pravatar.cc/150?img=3" alt="User 3">
+      <img src="https://i.pravatar.cc/150?img=4" alt="User 4">
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- FILA 1: Video Player, Profile Card, Art Card -->
+    <section class="video-player">
+      <div class="video-content">
+        <h2>Unveiling Masterpieces: A Journey Through Creative Artistry</h2>
+        <div class="video-controls">
+          <button class="control-btn">⏮️</button>
+          <button class="control-btn play-btn" (click)="togglePlay()">
+            {{ isPlaying ? '⏸️' : '▶️' }}
+          </button>
+          <button class="control-btn">⏭️</button>
+        </div>
+        <div class="progress-bar">
+          <div class="time">{{ currentTime }}</div>
+          <input type="range" [value]="progress" max="100" class="slider">
+          <div class="time">{{ totalTime }}</div>
+          <button class="volume-btn">🔊</button>
+        </div>
+      </div>
+      <button class="fullscreen-btn">⛶</button>
+    </section>
+
+    <section class="profile-card">
+      <div class="profile-header">
+        <h3>Profile</h3>
+        <button class="menu-btn">⋯</button>
+      </div>
+      <div class="profile-info">
+        <img src="https://i.pravatar.cc/150?img=5" alt="Arthur Curtis" class="profile-avatar">
+        <div class="verified-badge">✓</div>
+        <h3>Arthur Curtis</h3>
+        <p class="username">@Avenuecurt86</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-number">128,7K</div>
+            <div class="stat-label">Subscribers</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">213</div>
+            <div class="stat-label">Videos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="art-card">
+      <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=400" alt="Art">
+      <div class="art-overlay">
+        <h3>Art Mastery Journey</h3>
+        <button class="play-small">▶️</button>
+      </div>
+    </section>
+
+    <!-- FILA 2: Transaction Card, Stats Card, Revenue Card -->
+    <section class="transaction-card">
+      <div class="success-icon">
+        <div class="confetti">🎉</div>
+        <div class="check">✓</div>
+      </div>
+      <h3>Thank you!</h3>
+      <p>Your transaction was successful</p>
+      <div class="divider"></div>
+      <div class="transaction-details">
+        <div class="detail-row">
+          <span class="label">TRANSACTION ID</span>
+          <span class="label">AMOUNT</span>
+        </div>
+        <div class="detail-row">
+          <span class="value">021008007777</span>
+          <span class="value amount">$25.00</span>
+        </div>
+        <div class="detail-row margin-top">
+          <span class="label">DATE & TIME</span>
+        </div>
+        <div class="detail-row">
+          <span class="value">17 Sep 2020 • 11:28 am</span>
+        </div>
+      </div>
+      <div class="payment-method">
+        <div class="mastercard"></div>
+        <div>
+          <div class="card-name">Madelyn Korsgaard</div>
+          <div class="card-number">•••• 0025</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-card">
+      <div class="stats-header">
+        <h3>Stats</h3>
+        <select class="week-select">
+          <option>Week</option>
+          <option>Month</option>
+          <option>Year</option>
+        </select>
+      </div>
+      <div class="growth">+35%</div>
+      <div class="chart">
+        <svg viewBox="0 0 300 100" class="line-chart">
+          <defs>
+            <linearGradient id="line-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#60a5fa;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <path d="M 0,80 Q 50,90 100,60 T 200,40 T 300,20" 
+                fill="none" 
+                stroke="url(#line-gradient)" 
+                stroke-width="3"/>
+          <circle cx="200" cy="40" r="6" fill="#3b82f6"/>
+        </svg>
+        <div class="chart-labels">
+          <span>Mon</span>
+          <span>Tue</span>
+          <span class="active">Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+        </div>
+        <div class="tooltip">50</div>
+      </div>
+    </section>
+
+    <section class="revenue-card">
+      <div class="revenue-icon">$</div>
+      <div class="revenue-label">Estimated revenue</div>
+      <div class="revenue-amount">$10M</div>
+      <div class="revenue-change">↗ $615K</div>
+    </section>
+
+    <!-- FILA 3: Search Bar, Interests Card, Subscribers Card -->
+    <section class="search-bar">
+      <div class="search-input">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Music Video" [(ngModel)]="searchText">
+        <button class="voice-btn">🎤</button>
+        <button class="image-btn">🖼️</button>
+        <button class="close-btn" (click)="clearSearch()">✕</button>
+      </div>
+      <div class="recent-search">
+        <span class="clock-icon">🕒</span>
+        <span>Top 100 music videos 2024</span>
+      </div>
+    </section>
+
+    <section class="interests-card">
+      <h3>Choose your interests</h3>
+      <div class="tags">
+        <button class="tag" (click)="toggleTag(0)" [class.active]="tags[0].active">
+          {{ tags[0].active ? '✓' : '+' }} {{ tags[0].name }}
+        </button>
+        <button class="tag" (click)="toggleTag(1)" [class.active]="tags[1].active">
+          {{ tags[1].active ? '✓' : '+' }} {{ tags[1].name }}
+        </button>
+        <button class="tag" (click)="toggleTag(2)" [class.active]="tags[2].active">
+          {{ tags[2].active ? '✓' : '+' }} {{ tags[2].name }}
+        </button>
+        <button class="tag" (click)="toggleTag(3)" [class.active]="tags[3].active">
+          {{ tags[3].active ? '✓' : '+' }} {{ tags[3].name }}
+        </button>
+        <button class="tag" (click)="toggleTag(4)" [class.active]="tags[4].active">
+          {{ tags[4].active ? '✓' : '+' }} {{ tags[4].name }}
+        </button>
+        <button class="tag" (click)="toggleTag(5)" [class.active]="tags[5].active">
+          {{ tags[5].active ? '✓' : '+' }} {{ tags[5].name }}
+        </button>
+      </div>
+    </section>
+
+    <section class="subscribers-card">
+      <h3>Your subscribers</h3>
+      <div class="subscriber" *ngFor="let sub of subscribers">
+        <img [src]="sub.avatar" [alt]="sub.name">
+        <div class="subscriber-info">
+          <div class="subscriber-name">
+            {{ sub.name }} 
+            <span class="verified" *ngIf="sub.verified">✓</span>
+          </div>
+          <div class="subscriber-count">{{ sub.count }} Subscribers</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
